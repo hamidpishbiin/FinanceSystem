@@ -21,9 +21,17 @@ public class DomainEventModelMap : IEntityTypeConfiguration<DomainEventModel>
             .HasColumnName("HappenDateTime");
 
         builder
-            .Property(e => e.EventState)
+            .Property(e => e.LockedUntil)
+            .HasColumnName("LockedUntil");
+
+        builder
+            .Property(e => e.DispatchState)
             .IsRequired()
-            .HasColumnName("EventState");
+            .HasColumnName("DispatchState");
+
+        builder
+            .Property(e => e.DispatchedAtUtc)
+            .HasColumnName("DispatchedAtUtc");
 
         builder
             .Property(e => e.EntityName)

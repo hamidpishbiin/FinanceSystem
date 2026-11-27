@@ -15,7 +15,7 @@ public abstract class EventHandlerBase<T>(
 
     public async Task Handle(T happen)
     {
-        var domainEvent = DomainEventModel.CreatePending(
+        var domainEvent = DomainEventModel.Create(
             happen.EventId,
             happen.CreatedAtUtc,
             DetermineEntityName(),

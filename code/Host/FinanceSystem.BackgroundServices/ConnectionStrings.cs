@@ -1,4 +1,4 @@
-namespace FinanceSystem.BackgroundService;
+namespace FinanceSystem.BackgroundServices;
 
 public sealed class ConnectionStrings
 {

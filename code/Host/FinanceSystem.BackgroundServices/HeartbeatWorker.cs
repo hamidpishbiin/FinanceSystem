@@ -1,6 +1,6 @@
 using Shared.Core;
 
-namespace FinanceSystem.BackgroundService;
+namespace FinanceSystem.BackgroundServices;
 
 public class HeartbeatWorker(ILoggerService logger) : Microsoft.Extensions.Hosting.BackgroundService
 {

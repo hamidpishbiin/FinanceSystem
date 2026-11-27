@@ -1,8 +1,9 @@
 namespace FinanceSystem.Domain.Contract;
 
-public enum DomainEventState
+public enum DispatchState
 {
     Pending = 0,
     InProgress = 1,
-    Completed = 2
+    Dispatched = 2,
+    Failed = 3,
 }

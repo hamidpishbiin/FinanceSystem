@@ -11,6 +11,12 @@
       <ProjectReference Include="..\..\shared\Shared.Autofac\Shared.Autofac.csproj" />
       <ProjectReference Include="..\..\shared\Shared.Core\Shared.Core.csproj" />
       <ProjectReference Include="..\..\shared\Shared.Serilog\Shared.Serilog.csproj" />
+      <ProjectReference Include="..\..\Interface\FinanceSystem.Interface.Messages\FinanceSystem.Interface.Messages.csproj" />
+      <ProjectReference Include="..\..\shared\Shared.MassTransit\Shared.MassTransit.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <PackageReference Include="DotNetEnv" Version="3.2.0" />
     </ItemGroup>
 
 </Project>
