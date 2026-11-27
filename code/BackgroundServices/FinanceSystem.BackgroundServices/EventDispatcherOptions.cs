@@ -6,4 +6,5 @@ public class EventDispatcherOptions
 
     public int BatchSize { get; set; }
     public int LockDurationInMinutes { get; set; }
+    public int PeriodicTimerInSeconds { get; set; }
 }
