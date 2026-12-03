@@ -49,6 +49,15 @@ public class DomainEventModelMap : IEntityTypeConfiguration<DomainEventModel>
             .HasColumnName("EventBody");
 
         builder
+            .Property(e => e.RetryCount)
+            .IsRequired()
+            .HasColumnName("RetryCount");
+
+        builder
+            .Property(e => e.NextRetryAt)
+            .HasColumnName("NextRetryAt");
+
+        builder
             .HasIndex(e => e.HappenDateTime)
             .HasDatabaseName("IX_DomainEvents_HappenDateTime");
     }

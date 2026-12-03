@@ -13,6 +13,8 @@ public class DomainEventModel
     public string EntityName { get; private set; }
     public string EventType { get; private set; }
     public string EventBody { get; private set; }
+    public int RetryCount { get; private set; }
+    public DateTime? NextRetryAt { get; private set; }
 
     private DomainEventModel(){}
 
@@ -39,6 +41,8 @@ public class DomainEventModel
         EventBody = eventBody;
         LockedUntil = null;
         DispatchedAtUtc = null;
+        RetryCount = 0;
+        NextRetryAt = null;
     }
 
     public static DomainEventModel Create(
