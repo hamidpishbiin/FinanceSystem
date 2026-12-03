@@ -95,3 +95,4 @@ CLAUDE.local.md
 .env
 .env.*
 !.env.example
+.claude/handoff.md
