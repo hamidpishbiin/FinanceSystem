@@ -75,10 +75,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FinanceSystem.BehPardakht",
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Shared.MassTransit", "Shared\Shared.MassTransit\Shared.MassTransit.csproj", "{8A872DDC-516F-40FB-AEAB-24080F43DF72}"
 EndProject
-Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "BackgroundServices", "BackgroundServices", "{DDCA1474-F22D-4DF3-B8B6-E9427C2CE531}"
-EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FinanceSystem.BackgroundServices", "BackgroundServices\FinanceSystem.BackgroundServices\FinanceSystem.BackgroundServices.csproj", "{E739ABE9-DA9A-447E-A0A5-B8136D3F8E7B}"
-EndProject
+
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
