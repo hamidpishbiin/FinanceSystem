@@ -12,6 +12,7 @@
 	</ItemGroup>
 
 	<ItemGroup>
+	  <ProjectReference Include="..\..\..\..\FinanceSystem.Shared\Shared.Core\Shared.Core.csproj" />
 	  <ProjectReference Include="..\..\shared\Shared.Core\Shared.Core.csproj" />
 	</ItemGroup>
 	

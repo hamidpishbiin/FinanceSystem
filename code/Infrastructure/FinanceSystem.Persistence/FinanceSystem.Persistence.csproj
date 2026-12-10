@@ -7,6 +7,9 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\..\..\..\FinanceSystem.Shared\Shared.Core\Shared.Core.csproj" />
+    <ProjectReference Include="..\..\..\..\FinanceSystem.Shared\Shared.Domain\Shared.Domain.csproj" />
+    <ProjectReference Include="..\..\..\..\FinanceSystem.Shared\Shared.EF\Shared.EF.csproj" />
     <ProjectReference Include="..\..\domain\FinanceSystem.Domain\FinanceSystem.Domain.csproj" />
     <ProjectReference Include="..\..\interface\FinanceSystem.Interface.ReadModel\FinanceSystem.Interface.ReadModel.csproj" />
     <ProjectReference Include="..\..\shared\Shared.EF\Shared.EF.csproj" />

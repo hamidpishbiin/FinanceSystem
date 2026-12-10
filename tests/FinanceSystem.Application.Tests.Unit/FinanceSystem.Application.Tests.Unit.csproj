@@ -25,6 +25,9 @@
 	</ItemGroup>
 
 	<ItemGroup>
+	  <ProjectReference Include="..\..\..\FinanceSystem.Shared\Shared.Application\Shared.Application.csproj" />
+	  <ProjectReference Include="..\..\..\FinanceSystem.Shared\Shared.Core\Shared.Core.csproj" />
+	  <ProjectReference Include="..\..\..\FinanceSystem.Shared\Shared.Domain\Shared.Domain.csproj" />
 	  <ProjectReference Include="..\..\code\application\FinanceSystem.Application\FinanceSystem.Application.csproj" />
 	  <ProjectReference Include="..\..\code\domain\FinanceSystem.Domain.Contract\FinanceSystem.Domain.Contract.csproj" />
 	  <ProjectReference Include="..\FinanceSystem.Domain.Tests.Unit\FinanceSystem.Domain.Tests.Unit.csproj" />
