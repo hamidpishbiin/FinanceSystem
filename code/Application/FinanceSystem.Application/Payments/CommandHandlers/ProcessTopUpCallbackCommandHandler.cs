@@ -12,7 +12,7 @@ using Microsoft.Extensions.Options;
 
 namespace FinanceSystem.Application.Payments.CommandHandlers;
 
-public class TopUpCallbackCommandHandler(
+public class ProcessTopUpCallbackCommandHandler(
     IPaymentRepository repository,
     FinanceAccountEligibilityService financeAccountEligibilityService,
     ILedgerEntryRepository ledgerEntryRepository,
@@ -20,9 +20,9 @@ public class TopUpCallbackCommandHandler(
     IUnitOfWork unitOfWork,
     IEventPublisher publisher,
     IEventListener listener,
-    IOptions<PspOptions> pspOptions) : PaymentCommandHandler<TopUpCallbackCommand>(repository, publisher, listener)
+    IOptions<PspOptions> pspOptions) : PaymentCommandHandler<ProcessTopUpCallbackCommand>(repository, publisher, listener), ITransactionalCommandHandler
 {
-    public override async Task Handle(TopUpCallbackCommand command, CancellationToken cancellationToken = default)
+    public override async Task Handle(ProcessTopUpCallbackCommand command, CancellationToken cancellationToken = default)
     {
         var pspGateway = pspGatewayFactory.Get(command.PspCode);
 

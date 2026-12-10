@@ -1,7 +1,6 @@
 using FinanceSystem.Domain.FinanceAccounts.Enums;
 using FinanceSystem.Interface.Contracts.Bills;
 using FinanceSystem.Interface.Contracts.Payments.DTOs;
-using FinanceSystem.Interface.Contracts.Payments.Models;
 using FinanceSystem.Interface.ReadModel.FinanceAccounts;
 using FinanceSystem.Interface.ReadModel.PaymentServiceProviders;
 using Shared.Presentation;

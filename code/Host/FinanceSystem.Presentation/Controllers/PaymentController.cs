@@ -1,11 +1,8 @@
-using FinanceSystem.Domain.Payments.Enums;
-using FinanceSystem.Interface.Contracts.Payments.Models;
 using FinanceSystem.Interface.Contracts.Payments.Services;
-using Shared.Core;
 
 namespace FinanceSystem.Presentation.Controllers;
 
-[Route("api/payment")]
+[Route("api/payments")]
 [ApiController]
 public class PaymentController(IPaymentFacadeService facadeService) : ControllerBase
 {

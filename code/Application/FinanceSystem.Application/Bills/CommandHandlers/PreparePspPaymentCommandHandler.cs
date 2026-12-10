@@ -11,7 +11,7 @@ using Microsoft.Extensions.Options;
 
 namespace FinanceSystem.Application.Bills.CommandHandlers;
 
-public class PspPaymentCommandHandler(
+public class PreparePspPaymentCommandHandler(
     IBillRepository billRepository,
     IEventPublisher publisher,
     IEventListener listener,
@@ -20,9 +20,9 @@ public class PspPaymentCommandHandler(
     IPspGatewayFactory pspGatewayFactory,
     IPaymentRepository paymentRepository,
     IOptions<PspOptions> pspOptions)
-    : BillCommandHandler<PspPaymentCommand>(billRepository, publisher, listener)
+    : BillCommandHandler<PreparePspPaymentCommand>(billRepository, publisher, listener)
 {
-    public override async Task Handle(PspPaymentCommand command, CancellationToken cancellationToken = default)
+    public override async Task Handle(PreparePspPaymentCommand command, CancellationToken cancellationToken = default)
     {
         var bill = await billEligibilityService.GetBill(command.BillId, command.UserId, cancellationToken);
 
@@ -51,7 +51,8 @@ public class PspPaymentCommandHandler(
 
         if (response.IsSuccess)
         {
-            await payment.MarkTokenReceived(response.Token, Publisher);
+            payment.MarkTokenReceived(response.Token);
+
             await Publisher.Publish(new PspHandoffReady(response.Handoff!));
         }
         else

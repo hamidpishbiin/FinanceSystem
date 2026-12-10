@@ -24,7 +24,7 @@ using Shared.Domain;
 
 namespace FinanceSystem.Application.Tests.Unit.PaymentUnitTest;
 
-public class TopUpCallbackCommandHandlerTests
+public class ProcessTopUpCallbackCommandHandlerTests
 {
     private const long PaymentId = 42;
     private const long UserAccountId = 22;
@@ -41,9 +41,9 @@ public class TopUpCallbackCommandHandlerTests
     private readonly IUnitOfWork _unitOfWork = Substitute.For<IUnitOfWork>();
     private readonly IEventPublisher _publisher = Substitute.For<IEventPublisher>();
     private readonly PspCallback _callback = MakeSuccessfulCallback();
-    private readonly TopUpCallbackCommandHandler _handler;
+    private readonly ProcessTopUpCallbackCommandHandler _handler;
 
-    public TopUpCallbackCommandHandlerTests()
+    public ProcessTopUpCallbackCommandHandlerTests()
     {
         _pspGateway.Code.Returns(PspCode.Saman);
         _pspGateway.ParseCallbackAsync(Arg.Any<IReadOnlyDictionary<string, string>>(), Arg.Any<CancellationToken>()).Returns(_ => _callback);
@@ -52,7 +52,7 @@ public class TopUpCallbackCommandHandlerTests
             .Returns(new List<AccountTypeRule> { new AccountTypeRuleBuilder().Build() });
         ArrangeUserAccount();
 
-        _handler = new TopUpCallbackCommandHandler(
+        _handler = new ProcessTopUpCallbackCommandHandler(
             _paymentRepository,
             new FinanceAccountEligibilityService(_financeAccountRepository, _accountTypeRuleRepository),
             _ledgerEntryRepository,
@@ -244,7 +244,7 @@ public class TopUpCallbackCommandHandlerTests
     private async Task<Payment> ArrangePaymentWithToken()
     {
         var payment = ArrangePayment();
-        await payment.MarkTokenReceived(Token, _publisher);
+        payment.MarkTokenReceived(Token);
         return payment;
     }
 
@@ -270,9 +270,9 @@ public class TopUpCallbackCommandHandlerTests
         return new PaymentVerificationResponse { IsSuccess = true, Amount = amount };
     }
 
-    private static TopUpCallbackCommand MakeCommand()
+    private static ProcessTopUpCallbackCommand MakeCommand()
     {
-        return new TopUpCallbackCommand
+        return new ProcessTopUpCallbackCommand
         {
             PspCode = PspCode.Saman
         };

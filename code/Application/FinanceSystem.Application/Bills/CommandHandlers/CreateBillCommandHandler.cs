@@ -9,7 +9,7 @@ public class CreateBillCommandHandler(
     IEventPublisher publisher,
     IEventListener listener,
     IBillRepository repository)
-    : BillCommandHandler<CreateBillCommand>(repository, publisher, listener)
+    : BillCommandHandler<CreateBillCommand>(repository, publisher, listener), ITransactionalCommandHandler
 {
     public override async Task Handle(CreateBillCommand command, CancellationToken cancellationToken = default)
     {

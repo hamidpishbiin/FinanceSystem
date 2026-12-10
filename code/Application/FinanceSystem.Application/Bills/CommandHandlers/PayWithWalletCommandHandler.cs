@@ -7,7 +7,7 @@ using FinanceSystem.Domain.Payments;
 
 namespace FinanceSystem.Application.Bills.CommandHandlers;
 
-public class WalletPaymentCommandHandler(
+public class PayWithWalletCommandHandler(
     IBillRepository repository,
     IEventPublisher publisher,
     IEventListener listener,
@@ -15,19 +15,19 @@ public class WalletPaymentCommandHandler(
     FinanceAccountEligibilityService financeAccountEligibilityService,
     ILedgerEntryRepository ledgerEntryRepository,
     IPaymentRepository paymentRepository)
-    : BillCommandHandler<WalletPaymentCommand>(repository, publisher, listener)
+    : BillCommandHandler<PayWithWalletCommand>(repository, publisher, listener), ITransactionalCommandHandler
 {
-    public override async Task Handle(WalletPaymentCommand paymentCommand, CancellationToken cancellationToken = default)
+    public override async Task Handle(PayWithWalletCommand command, CancellationToken cancellationToken = default)
     {
-        var bill = await billEligibilityService.GetBill(paymentCommand.BillId, paymentCommand.UserId, cancellationToken);
+        var bill = await billEligibilityService.GetBill(command.BillId, command.UserId, cancellationToken);
 
-        var financeAccount = await financeAccountEligibilityService.GetEligibleAccountForWalletPurchaseAsync(paymentCommand.UserId, paymentCommand.FinanceAccountId, cancellationToken);
+        var financeAccount = await financeAccountEligibilityService.GetEligibleAccountForWalletPurchaseAsync(command.UserId, command.FinanceAccountId, cancellationToken);
 
         var amount = bill.Amount;
 
         var payment = Payment.CreateWalletPurchasePayment(
             amount,
-            paymentCommand.UserId,
+            command.UserId,
             bill.ServiceId.ToString(),
             bill.ReferenceId.ToString());
 

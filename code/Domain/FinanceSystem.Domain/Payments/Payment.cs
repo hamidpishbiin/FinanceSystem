@@ -138,18 +138,17 @@ public sealed class Payment : EntityBase<long>, IAggregateRoot
     public async Task MarkTokenRequestFailed(PaymentFailureReason failureReason, IEventPublisher publisher)
     {
         SetState(PaymentState.Failed);
+
         FailureReason = failureReason;
 
         await publisher.Publish(new PaymentTokenRequestFailed(ReferenceId));
     }
 
-    public async Task MarkTokenReceived(string token, IEventPublisher publisher)
+    public void MarkTokenReceived(string token)
     {
         SetState(PaymentState.TokenReceived);
 
         SetToken(token);
-
-        await publisher.Publish(new PspTokenReceived(ReferenceId));
     }
 
     public void StoreCallback(

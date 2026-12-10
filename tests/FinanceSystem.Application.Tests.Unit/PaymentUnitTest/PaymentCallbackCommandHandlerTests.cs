@@ -68,7 +68,7 @@ public class PaymentCallbackCommandHandlerTests
         var payment = new PaymentBuilder().WithPspCode(PspCode.Saman).BuildTopUp();
         SetId(payment, PaymentId);
         _paymentRepository.GetByIdAsync(PaymentId, Arg.Any<CancellationToken>()).Returns(payment);
-        await payment.MarkTokenReceived(Token, _publisher);
+        payment.MarkTokenReceived(Token);
 
         Func<Task> act = () => _handler.Handle(MakeCommand());
 
@@ -223,7 +223,7 @@ public class PaymentCallbackCommandHandlerTests
         SetId(payment, PaymentId);
         _paymentRepository.GetByIdAsync(PaymentId, Arg.Any<CancellationToken>()).Returns(payment);
 
-        await payment.MarkTokenReceived(Token, _publisher);
+        payment.MarkTokenReceived(Token);
 
         return payment;
     }

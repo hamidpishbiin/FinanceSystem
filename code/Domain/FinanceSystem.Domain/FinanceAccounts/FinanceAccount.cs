@@ -45,7 +45,7 @@ public class FinanceAccount : EntityBase<long>
     {
         Guard<NullEntryException>.AgainstNull(entry);
         Guard<EntryFinanceAccountMismatchException>.IsTrue(entry.FinanceAccountId != Id);
-        Guard<FinanceAccountDirectionNotAllowedException>.IsFalse(Allows(entry.Direction));
+        Guard<FinanceAccountDirectionNotAllowedException>.IsFalse(IsEntryDirectionAllowed(entry.Direction));
 
         var newBalance = CachedBalance + entry.SignedAmount;
 
@@ -70,7 +70,7 @@ public class FinanceAccount : EntityBase<long>
         return rules.FirstOrDefault(ar => ar.Type == Type && ar.State == State && ar.Purpose == purpose)?.IsAllowed ?? false;
     }
 
-    private bool Allows(EntryDirection direction) => State switch
+    private bool IsEntryDirectionAllowed(EntryDirection direction) => State switch
     {
         FinanceAccountState.Active => true,
         FinanceAccountState.InboundFrozen => direction == EntryDirection.Outbound,

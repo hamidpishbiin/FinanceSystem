@@ -164,18 +164,14 @@ public class PaymentTests
     }
 
     [Fact]
-    public async Task MarkTokenReceived_should_store_token_set_state_and_publish_event()
+    public void MarkTokenReceived_should_store_token_and_set_state()
     {
         var payment = _builder.BuildTopUp();
 
-        await payment.MarkTokenReceived("token-123", _builder.EventPublisher);
+        payment.MarkTokenReceived("token-123");
 
         payment.Token.Should().Be("token-123");
         payment.State.Should().Be(PaymentState.TokenReceived);
-        await _builder.EventPublisher
-            .Received(1)
-            .Publish(Arg.Is<PspTokenReceived>(e =>
-                e.ReferenceId == PaymentBuilder.DefaultReferenceId));
     }
 
     [Theory]
@@ -186,9 +182,9 @@ public class PaymentTests
     {
         var payment = _builder.BuildTopUp();
 
-        Func<Task> act = () => payment.MarkTokenReceived(token!, _builder.EventPublisher);
+        Action act = () => payment.MarkTokenReceived(token!);
 
-        await act.Should().ThrowAsync<InvalidTokenException>();
+        act.Should().Throw<InvalidTokenException>();
     }
 
     [Fact]
@@ -212,16 +208,16 @@ public class PaymentTests
         var payment = _builder.BuildTopUp();
         await payment.MarkTokenRequestFailed(PaymentFailureReason.TokenRequestFailed, _builder.EventPublisher);
 
-        Func<Task> act = () => payment.MarkTokenReceived("token-123", _builder.EventPublisher);
+        Action act = () => payment.MarkTokenReceived("token-123");
 
-        await act.Should().ThrowAsync<InvalidPaymentStateException>();
+        act.Should().Throw<InvalidPaymentStateException>();
     }
 
     [Fact]
     public async Task MarkTokenRequestFailed_should_throw_when_state_is_not_initiated()
     {
         var payment = _builder.BuildTopUp();
-        await payment.MarkTokenReceived("token-123", _builder.EventPublisher);
+        payment.MarkTokenReceived("token-123");
 
         Func<Task> act = () => payment.MarkTokenRequestFailed(PaymentFailureReason.TokenRequestFailed, _builder.EventPublisher);
 
@@ -229,9 +225,9 @@ public class PaymentTests
     }
 
     [Fact]
-    public async Task StoreCallback_should_store_callback_data_and_set_state_to_callbackReceived()
+    public void StoreCallback_should_store_callback_data_and_set_state_to_callbackReceived()
     {
-        var payment = await BuildPaymentWithToken();
+        var payment = BuildPaymentWithToken();
 
         payment.StoreCallback("ref-1", new Money(PaymentBuilder.DefaultAmount), "6037-****-1234", "rrn-1", "trace-1");
 
@@ -256,7 +252,7 @@ public class PaymentTests
     [Fact]
     public async Task MarkFailed_should_set_state_and_failure_reason_and_publish_event()
     {
-        var payment = await BuildPaymentWithCallback();
+        var payment = BuildPaymentWithCallback();
 
         await payment.MarkFailed(PaymentFailureReason.CallbackAmountMismatch, _builder.EventPublisher);
 
@@ -271,7 +267,7 @@ public class PaymentTests
     [Fact]
     public async Task MarkFailed_should_be_allowed_while_verifying()
     {
-        var payment = await BuildPaymentWithCallback();
+        var payment = BuildPaymentWithCallback();
         payment.MarkVerifying();
 
         await payment.MarkFailed(PaymentFailureReason.VerificationFailed, _builder.EventPublisher);
@@ -283,7 +279,7 @@ public class PaymentTests
     [Fact]
     public async Task MarkFailed_should_throw_when_callback_is_not_received()
     {
-        var payment = await BuildPaymentWithToken();
+        var payment = BuildPaymentWithToken();
 
         Func<Task> act = () => payment.MarkFailed(PaymentFailureReason.CallbackAmountMismatch, _builder.EventPublisher);
 
@@ -291,9 +287,9 @@ public class PaymentTests
     }
 
     [Fact]
-    public async Task MarkVerifying_should_set_state_to_verifying()
+    public void MarkVerifying_should_set_state_to_verifying()
     {
-        var payment = await BuildPaymentWithCallback();
+        var payment = BuildPaymentWithCallback();
 
         payment.MarkVerifying();
 
@@ -301,9 +297,9 @@ public class PaymentTests
     }
 
     [Fact]
-    public async Task MarkVerifying_should_throw_when_callback_is_not_received()
+    public void MarkVerifying_should_throw_when_callback_is_not_received()
     {
-        var payment = await BuildPaymentWithToken();
+        var payment = BuildPaymentWithToken();
 
         Action act = () => payment.MarkVerifying();
 
@@ -313,7 +309,7 @@ public class PaymentTests
     [Fact]
     public async Task MarkSucceeded_should_set_state_and_success_time_and_publish_event()
     {
-        var payment = await BuildPaymentWithCallback();
+        var payment = BuildPaymentWithCallback();
         payment.MarkVerifying();
 
         await payment.MarkSucceeded(_builder.EventPublisher);
@@ -329,7 +325,7 @@ public class PaymentTests
     [Fact]
     public async Task MarkSucceeded_should_throw_when_state_is_not_verifying()
     {
-        var payment = await BuildPaymentWithCallback();
+        var payment = BuildPaymentWithCallback();
 
         Func<Task> act = () => payment.MarkSucceeded(_builder.EventPublisher);
 
@@ -339,7 +335,7 @@ public class PaymentTests
     [Fact]
     public async Task MarkReversed_should_set_state_and_publish_event()
     {
-        var payment = await BuildPaymentWithCallback();
+        var payment = BuildPaymentWithCallback();
         payment.MarkVerifying();
 
         await payment.MarkReversed(_builder.EventPublisher);
@@ -354,7 +350,7 @@ public class PaymentTests
     [Fact]
     public async Task MarkReversed_should_throw_when_state_is_not_verifying()
     {
-        var payment = await BuildPaymentWithCallback();
+        var payment = BuildPaymentWithCallback();
 
         Func<Task> act = () => payment.MarkReversed(_builder.EventPublisher);
 
@@ -362,9 +358,9 @@ public class PaymentTests
     }
 
     [Fact]
-    public async Task EnsureCallbackValidity_should_throw_when_psp_code_does_not_match()
+    public void EnsureCallbackValidity_should_throw_when_psp_code_does_not_match()
     {
-        var payment = await BuildPaymentWithToken();
+        var payment = BuildPaymentWithToken();
 
         Action act = () => payment.EnsureCallbackValidity(PspCode.BehPardakht, "token-123", new Money(PaymentBuilder.DefaultAmount));
 
@@ -372,9 +368,9 @@ public class PaymentTests
     }
 
     [Fact]
-    public async Task EnsureCallbackValidity_should_throw_when_token_does_not_match()
+    public void EnsureCallbackValidity_should_throw_when_token_does_not_match()
     {
-        var payment = await BuildPaymentWithToken();
+        var payment = BuildPaymentWithToken();
 
         Action act = () => payment.EnsureCallbackValidity(PaymentBuilder.DefaultPspCode, "forged-token", new Money(PaymentBuilder.DefaultAmount));
 
@@ -382,25 +378,25 @@ public class PaymentTests
     }
 
     [Fact]
-    public async Task EnsureCallbackValidity_should_throw_when_redirect_amount_does_not_match()
+    public void EnsureCallbackValidity_should_throw_when_redirect_amount_does_not_match()
     {
-        var payment = await BuildPaymentWithToken();
+        var payment = BuildPaymentWithToken();
 
         Action act = () => payment.EnsureCallbackValidity(PaymentBuilder.DefaultPspCode, "token-123", new Money(PaymentBuilder.DefaultAmount - 1));
 
         act.Should().Throw<InconsistentRedirectAmountException>();
     }
 
-    private async Task<Payment> BuildPaymentWithToken()
+    private Payment BuildPaymentWithToken()
     {
         var payment = _builder.BuildTopUp();
-        await payment.MarkTokenReceived("token-123", _builder.EventPublisher);
+        payment.MarkTokenReceived("token-123");
         return payment;
     }
 
-    private async Task<Payment> BuildPaymentWithCallback()
+    private Payment BuildPaymentWithCallback()
     {
-        var payment = await BuildPaymentWithToken();
+        var payment = BuildPaymentWithToken();
         payment.StoreCallback("ref-1", new Money(PaymentBuilder.DefaultAmount), null, null, null);
         return payment;
     }

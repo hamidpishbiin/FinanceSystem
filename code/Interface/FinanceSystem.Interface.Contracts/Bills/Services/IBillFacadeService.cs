@@ -8,7 +8,7 @@ namespace FinanceSystem.Interface.Contracts.Bills.Services;
 public interface IBillFacadeService : IFacadeService
 {
     [IgnorePermission]
-    Task<JsonResponse<PspHandoffModel>> PayWithPspAsync(PspPaymentRequest request, long userId, CancellationToken cancellationToken = default);
+    Task<JsonResponse<PspHandoffModel>> PreparePspPaymentAsync(PspPaymentRequest request, long userId, CancellationToken cancellationToken = default);
     [IgnorePermission]
     Task<JsonResponse<long>> CreateBill(CreateBillRequest request, CancellationToken cancellationToken);
     [IgnorePermission]

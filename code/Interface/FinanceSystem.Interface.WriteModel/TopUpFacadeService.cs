@@ -14,29 +14,6 @@ public class TopUpFacadeService(
     IEventListener listener,
     IUserResolver userResolver) : ITopUpFacadeService
 {
-    public async Task<JsonResponse<string>> Create(CreatePaymentModel model)
-    {
-        string referenceId = string.Empty;
-        await listener.Subscribe(new EventHandlerAction<PaymentCreated>(a =>
-        {
-            referenceId = a.ReferenceId;
-        }));
-
-        await commandBus.Dispatch(new CreatePaymentCommand
-        {
-            Purpose = model.Purpose,
-            Channel = model.Channel,
-            Amount = model.Amount,
-            UserId = model.FinanceAccountId,
-            Direction = model.Direction,
-            ServiceId = model.ServiceId,
-            ReferenceId = model.ReferenceId,
-            PspCode = model.PspCode,
-        });
-
-        return JsonResponse<string>.Success(referenceId);
-    }
-
     public async Task<JsonResponse<PspHandoffModel>> TopUpAsync(TopUpModel model, CancellationToken cancellationToken = default)
     {
         PspHandoffModel? handoff = null;
@@ -57,7 +34,7 @@ public class TopUpFacadeService(
             tokenRequestFailed = true;
         }));
 
-        await commandBus.Dispatch(new TopUpCommand()
+        await commandBus.Dispatch(new PrepareTopUpCommand()
         {
             Amount = model.Amount,
             PspCode = model.PspCode,
@@ -89,7 +66,7 @@ public class TopUpFacadeService(
             resultPageUrl = a.ResultPageUrl;
         }));
 
-        await commandBus.Dispatch(new TopUpCallbackCommand()
+        await commandBus.Dispatch(new ProcessTopUpCallbackCommand()
         {
             PspCode = pspCode,
             Fields = fields

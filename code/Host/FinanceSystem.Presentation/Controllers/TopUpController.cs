@@ -3,7 +3,7 @@ using FinanceSystem.Interface.Contracts.TopUps.Services;
 
 namespace FinanceSystem.Presentation.Controllers;
 
-[Route("api/topup")]
+[Route("api/topups")]
 [ApiController]
 //[Authorize]
 public class TopUpController(ITopUpFacadeService facadeService) : ControllerBase

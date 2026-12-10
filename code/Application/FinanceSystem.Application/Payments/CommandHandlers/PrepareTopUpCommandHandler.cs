@@ -13,7 +13,7 @@ using Microsoft.Extensions.Options;
 
 namespace FinanceSystem.Application.Payments.CommandHandlers;
 
-public class TopUpCommandHandler(
+public class PrepareTopUpCommandHandler(
     IPaymentRepository paymentRepository,
     IEventPublisher publisher,
     IEventListener listener,
@@ -24,11 +24,11 @@ public class TopUpCommandHandler(
     IUserRepository userRepository,
     FinanceAccountEligibilityService financeAccountEligibilityService,
     IOptions<PspOptions> pspOptions)
-    : PaymentCommandHandler<TopUpCommand>(paymentRepository, publisher, listener)
+    : PaymentCommandHandler<PrepareTopUpCommand>(paymentRepository, publisher, listener)
 {
     private const string _serviceId = "FinanceSystem";
 
-    public override async Task Handle(TopUpCommand command, CancellationToken cancellationToken = default)
+    public override async Task Handle(PrepareTopUpCommand command, CancellationToken cancellationToken = default)
     {
         var user = await userRepository.GetByIdAsync(command.UserId, cancellationToken);
 
@@ -64,7 +64,8 @@ public class TopUpCommandHandler(
 
         if (paymentTokenResponse.IsSuccess)
         {
-            await payment.MarkTokenReceived(paymentTokenResponse.Token, Publisher);
+            payment.MarkTokenReceived(paymentTokenResponse.Token);
+
             await Publisher.Publish(new PspHandoffReady(paymentTokenResponse.Handoff!));
         }
         else

@@ -1,5 +1,4 @@
 ﻿using Autofac;
-using FinanceSystem.Psp;
 using Shared.Bootstrap;
 using System.Reflection;
 

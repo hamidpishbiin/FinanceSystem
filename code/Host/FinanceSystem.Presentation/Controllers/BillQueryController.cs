@@ -13,7 +13,7 @@ public class BillQueryController(
     [HttpGet("{billId}/payment-options")]
     public async Task<IActionResult> GetPaymentOptions([FromRoute] GetPaymentOptionsRequest request, CancellationToken cancellationToken)
     {
-        var response = await facadeQuery.GetPaymentOptionsAsync(long.Parse(request.BillId), long.Parse(userResolver.GetUserId()), cancellationToken);
+        var response = await facadeQuery.GetPaymentOptionsAsync(request.BillId, long.Parse(userResolver.GetUserId()), cancellationToken);
 
         return Ok(response);
     }

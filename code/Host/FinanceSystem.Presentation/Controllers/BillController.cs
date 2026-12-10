@@ -21,11 +21,11 @@ public class BillController(
     }
 
     [HttpPost("{billId}/pay/psp/{pspCodeValue}")]
-    public async Task<IActionResult> PayWithPspAsync([FromRoute] PspPaymentRequest request, CancellationToken cancellationToken = default)
+    public async Task<IActionResult> PreparePspPaymentAsync([FromRoute] PspPaymentRequest request, CancellationToken cancellationToken = default)
     {
         var userId = long.Parse(userResolver.GetUserId());
 
-        var response = await facadeService.PayWithPspAsync(request, userId, cancellationToken);
+        var response = await facadeService.PreparePspPaymentAsync(request, userId, cancellationToken);
 
         return Ok(response);
     }

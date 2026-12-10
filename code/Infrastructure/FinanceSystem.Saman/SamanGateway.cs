@@ -130,7 +130,7 @@ internal class SamanGateway(
     {
         try
         {
-            using var exchangeLogWriter = exchangeLogWriterFactory();
+            await using var exchangeLogWriter = exchangeLogWriterFactory();
 
             await exchangeLogWriter.Value.WriteAsync(exchangeLog, CancellationToken.None);
         }

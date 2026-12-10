@@ -34,7 +34,7 @@ public class BillFacadeService(ICommandBus commandBus, IEventListener eventListe
         return JsonResponse<long>.Success(billId);
     }
 
-    public async Task<JsonResponse<PspHandoffModel>> PayWithPspAsync(PspPaymentRequest request, long userId, CancellationToken cancellationToken = default)
+    public async Task<JsonResponse<PspHandoffModel>> PreparePspPaymentAsync(PspPaymentRequest request, long userId, CancellationToken cancellationToken = default)
     {
         PspHandoffModel? handoff = null;
 
@@ -52,7 +52,7 @@ public class BillFacadeService(ICommandBus commandBus, IEventListener eventListe
 
         Guard<InvalidPspCodeException>.IsTrue(!Enum.IsDefined(pspCode));
 
-        await commandBus.Dispatch(new PspPaymentCommand()
+        await commandBus.Dispatch(new PreparePspPaymentCommand()
         {
             BillId = request.BillId,
             UserId = userId,
@@ -75,7 +75,7 @@ public class BillFacadeService(ICommandBus commandBus, IEventListener eventListe
             referenceId = e.ReferenceId;
         }));
 
-        await commandBus.Dispatch(new WalletPaymentCommand()
+        await commandBus.Dispatch(new PayWithWalletCommand()
         {
             BillId = billId,
             FinanceAccountId = financeAccountId,
