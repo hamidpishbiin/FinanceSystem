@@ -42,4 +42,14 @@ public class PaymentFacadeService(
             ? JsonResponse<string>.Success(resultPageUrl)
             : JsonResponse<string>.Failure(resultPageUrl);
     }
+
+    public async Task RefundPayment(string paymentId, CancellationToken cancellationToken)
+    {
+        await commandBus.Dispatch(new RefundPaymentCommand()
+            {
+                PaymentId = paymentId,
+                UserId = 101
+            },
+            cancellationToken);
+    }
 }

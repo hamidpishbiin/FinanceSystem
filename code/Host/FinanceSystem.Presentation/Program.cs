@@ -15,7 +15,10 @@ using Shared.Serilog;
 using Scalar.AspNetCore;
 
 const string appName = "FinanceSystem.Service";
-Log.Logger = SerilogFactory.CreateLogger(appName);
+
+var environment = Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT") ?? string.Empty;
+
+Log.Logger = SerilogFactory.CreateLogger(appName, environment!);
 try
 {
     var builder = WebApplication.CreateBuilder(args);
@@ -30,19 +33,7 @@ try
     builder.Services.AddPspHttpClients();
     builder.Services.AddSerilog();
 
-    if (builder.Environment.IsProduction())
-    {
-        var envPath = Environment.GetEnvironmentVariable("FINANCESYSTEM_ENV_FILE") ?? "/etc/financesystem/.env";
-
-        if (!File.Exists(envPath))
-        {
-            throw new InvalidOperationException($"Env file not found at path '{envPath}'");
-        }
-
-        DotNetEnv.Env.Load(envPath);
-
-        builder.Configuration.AddEnvironmentVariables();
-    }
+    LoadEnvFileInProduction(builder);
 
     builder.Services.AddOpenApi();
 
@@ -139,4 +130,21 @@ finally
 {
     Log.Information("Shutting down web host for {App}", appName);
     Log.CloseAndFlush();
+}
+
+void LoadEnvFileInProduction(WebApplicationBuilder webApplicationBuilder)
+{
+
+    if (!webApplicationBuilder.Environment.IsProduction()) return;
+
+    var envPath = Environment.GetEnvironmentVariable("FINANCESYSTEM_ENV_FILE") ?? "/etc/financesystem/.env";
+
+    if (!File.Exists(envPath))
+    {
+        throw new InvalidOperationException($"Env file not found at path '{envPath}'");
+    }
+
+    DotNetEnv.Env.Load(envPath);
+
+    webApplicationBuilder.Configuration.AddEnvironmentVariables();
 }

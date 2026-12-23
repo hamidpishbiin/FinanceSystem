@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk.Worker">
+
+    <PropertyGroup>
+        <TargetFramework>net10.0</TargetFramework>
+        <Nullable>enable</Nullable>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <UserSecretsId>dotnet-FinanceSystem.Consumers-fc790ff4-9010-43e5-b433-003826963cd0</UserSecretsId>
+    </PropertyGroup>
+
+    <ItemGroup>
+      <ProjectReference Include="..\..\..\..\FinanceSystem.Shared\Shared.MassTransit\Shared.MassTransit.csproj" />
+      <ProjectReference Include="..\..\..\..\FinanceSystem.Shared\Shared.Serilog\Shared.Serilog.csproj" />
+      <ProjectReference Include="..\..\Infrastructure\FinanceSystem.Bootstrap\FinanceSystem.Bootstrap.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <PackageReference Include="DotNetEnv" Version="3.2.0" />
+      <PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.16" />
+    </ItemGroup>
+</Project>
+ 

@@ -75,6 +75,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Shared.Presentation", "..\.
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Shared.Serilog", "..\..\FinanceSystem.Shared\Shared.Serilog\Shared.Serilog.csproj", "{B7A1B124-219E-4A43-847B-A27E2AB10492}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FinanceSystem.Consumers", "Host\FinanceSystem.Consumers\FinanceSystem.Consumers.csproj", "{6C675858-DB4C-4700-AC6D-ABAE16FE84CE}"
+EndProject
 
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -194,6 +196,10 @@ Global
 		{B7A1B124-219E-4A43-847B-A27E2AB10492}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{B7A1B124-219E-4A43-847B-A27E2AB10492}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{B7A1B124-219E-4A43-847B-A27E2AB10492}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6C675858-DB4C-4700-AC6D-ABAE16FE84CE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6C675858-DB4C-4700-AC6D-ABAE16FE84CE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6C675858-DB4C-4700-AC6D-ABAE16FE84CE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6C675858-DB4C-4700-AC6D-ABAE16FE84CE}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -232,6 +238,7 @@ Global
 		{78E287AB-423F-47BA-8AA5-3CA3DF69FC22} = {D6DD89B3-C538-46AE-B85A-85831E9DE3D1}
 		{E1FCA743-6586-46AE-B40E-074D030D7B41} = {D6DD89B3-C538-46AE-B85A-85831E9DE3D1}
 		{B7A1B124-219E-4A43-847B-A27E2AB10492} = {D6DD89B3-C538-46AE-B85A-85831E9DE3D1}
+		{6C675858-DB4C-4700-AC6D-ABAE16FE84CE} = {7AF64805-1DB4-49F1-A7DF-1CA08987BFD2}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {CA5DB187-D26B-4EF2-8F12-D7A8D09EC2E7}

@@ -18,11 +18,11 @@ namespace FinanceSystem.Core
 
         public void Intercept(IInvocation invocation)
         {
-            //var permission = GetPermissionFromMethod(invocation);
-            //if (permission != null)
-            //    CheckIfUserHasPermission(permission).Wait();
-            //else
-            //    CheckIfNoPermissionNeeded(invocation);
+            var permission = GetPermissionFromMethod(invocation);
+            if (permission != null)
+                CheckIfUserHasPermission(permission).Wait();
+            else
+                CheckIfNoPermissionNeeded(invocation);
             invocation.Proceed();
         }
 
