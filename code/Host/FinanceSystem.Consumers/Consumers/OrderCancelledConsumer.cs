@@ -1,17 +1,27 @@
 using FinanceSystem.Consumers.Contracts;
+using FinanceSystem.Interface.Contracts.Payments.Services;
 using MassTransit;
 using Shared.Core;
+using Shared.Core.Messaging;
 
 namespace FinanceSystem.Consumers.Consumers;
 
-public class OrderCreatedConsumer(ILoggerService logger) : IConsumer<OrderCancelled>
+public class OrderCancelledConsumer(
+    ILoggerService logger,
+    IInboxRepository inboxRepository,
+    IPaymentFacadeService paymentFacadeService) : IConsumer<OrderCancelled>
 {
-    public Task Consume(ConsumeContext<OrderCancelled> context)
+    public async Task Consume(ConsumeContext<OrderCancelled> context)
     {
         logger.Information($"Received event with messageId {context.MessageId} and eventId {context.Message.EventId}");
 
+        inboxRepository.Add(new Inbox()
+        {
+            EventId = context.Message.EventId,
+            ConsumerName = nameof(OrderCancelledConsumer),
+            ConsumedAt = DateTime.UtcNow
+        });
 
-
-        return Task.CompletedTask;
+        await paymentFacadeService.RefundPayment(context.Message.ReferenceId, context.CancellationToken);
     }
 }

@@ -1,4 +1,4 @@
-namespace FinanceSystem.Consumers;
+namespace FinanceSystem.Consumers.Options;
 
 public sealed class RabbitMqOptions
 {

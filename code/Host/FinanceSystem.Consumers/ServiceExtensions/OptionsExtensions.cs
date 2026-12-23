@@ -2,7 +2,7 @@ using FinanceSystem.Consumers.Options;
 
 namespace FinanceSystem.Consumers.ServiceExtensions;
 
-public static class ServicesOptionsExtensions
+public static class OptionsExtensions
 {
     public static void AddServicesOptions(this IServiceCollection services, IConfiguration configuration)
     {
@@ -29,6 +29,12 @@ public static class ServicesOptionsExtensions
             .Validate(
                 o => !string.IsNullOrWhiteSpace(o.Password),
                 "RabbitMq Password cannot be null or white space")
+            .ValidateOnStart();
+
+        services
+            .AddOptions<ConnectionStrings>()
+            .Bind(configuration.GetSection(ConnectionStrings.SectionName))
+            .Validate(o => !string.IsNullOrWhiteSpace(o.DefaultConnection), "Connection string cannot be empty")
             .ValidateOnStart();
     }
 }

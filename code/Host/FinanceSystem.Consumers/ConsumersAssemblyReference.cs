@@ -2,7 +2,7 @@ using System.Reflection;
 
 namespace FinanceSystem.Consumers;
 
-public class FinanceSystemConsumersAssemblyReference
+public class ConsumersAssemblyReference
 {
-    public static readonly Assembly Assembly = typeof(FinanceSystemConsumersAssemblyReference).Assembly;
+    public static readonly Assembly Assembly = typeof(ConsumersAssemblyReference).Assembly;
 }
