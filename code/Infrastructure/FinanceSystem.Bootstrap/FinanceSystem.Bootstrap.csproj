@@ -7,23 +7,25 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\..\..\FinanceSystem.Shared\Shared.Application\Shared.Application.csproj" />
-    <ProjectReference Include="..\..\..\..\FinanceSystem.Shared\Shared.Bootstrap\Shared.Bootstrap.csproj" />
-    <ProjectReference Include="..\..\..\..\FinanceSystem.Shared\Shared.Core\Shared.Core.csproj" />
-    <ProjectReference Include="..\..\..\..\FinanceSystem.Shared\Shared.Domain\Shared.Domain.csproj" />
     <ProjectReference Include="..\..\application\FinanceSystem.Application\FinanceSystem.Application.csproj" />
     <ProjectReference Include="..\..\domain\FinanceSystem.Domain.Contract\FinanceSystem.Domain.Contract.csproj" />
     <ProjectReference Include="..\..\domain\FinanceSystem.Domain.EventHandlers\FinanceSystem.Domain.EventHandlers.csproj" />
     <ProjectReference Include="..\..\interface\FinanceSystem.Interface.Contracts\FinanceSystem.Interface.Contracts.csproj" />
     <ProjectReference Include="..\..\interface\FinanceSystem.Interface.ReadModel\FinanceSystem.Interface.ReadModel.csproj" />
     <ProjectReference Include="..\..\interface\FinanceSystem.Interface.WriteModel\FinanceSystem.Interface.WriteModel.csproj" />
-    <ProjectReference Include="..\..\shared\Shared.Bootstrap\Shared.Bootstrap.csproj" />
     <ProjectReference Include="..\FinanceSystem.BehPardakht\FinanceSystem.BehPardakht.csproj" />
     <ProjectReference Include="..\FinanceSystem.Persistence\FinanceSystem.Persistence.csproj" />
     <ProjectReference Include="..\FinanceSystem.Psp\FinanceSystem.Psp.csproj" />
     <ProjectReference Include="..\FinanceSystem.Saman\FinanceSystem.Saman.csproj" />
     <ProjectReference Include="..\FinanceSystem.Security\FinanceSystem.Security.csproj" />
     
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="FinanceSystem.Shared.Application" Version="1.0.0" />
+    <PackageReference Include="FinanceSystem.Shared.Bootstrap" Version="1.0.0" />
+    <PackageReference Include="FinanceSystem.Shared.Core" Version="1.0.0" />
+    <PackageReference Include="FinanceSystem.Shared.Domain" Version="1.0.0" />
   </ItemGroup>
 
 </Project>

@@ -8,13 +8,15 @@
 
   <ItemGroup>
     
-    <ProjectReference Include="..\..\..\..\FinanceSystem.Shared\Shared.Core\Shared.Core.csproj" />
     
-    <ProjectReference Include="..\..\..\..\FinanceSystem.Shared\Shared.Presentation\Shared.Presentation.csproj" />
     
     <ProjectReference Include="..\..\domain\FinanceSystem.Domain.Contract\FinanceSystem.Domain.Contract.csproj" />    
     <ProjectReference Include="..\..\Infrastructure\FinanceSystem.Core\FinanceSystem.Core.csproj" />
-    <ProjectReference Include="..\..\shared\Shared.Presentation\Shared.Presentation.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="FinanceSystem.Shared.Core" Version="1.0.0" />
+    <PackageReference Include="FinanceSystem.Shared.Presentation" Version="1.0.0" />
   </ItemGroup>
 
 </Project>

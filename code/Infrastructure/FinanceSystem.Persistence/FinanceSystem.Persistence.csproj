@@ -7,14 +7,16 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\..\..\FinanceSystem.Shared\Shared.Core\Shared.Core.csproj" />
-    <ProjectReference Include="..\..\..\..\FinanceSystem.Shared\Shared.Domain\Shared.Domain.csproj" />
-    <ProjectReference Include="..\..\..\..\FinanceSystem.Shared\Shared.EF\Shared.EF.csproj" />
     <ProjectReference Include="..\..\domain\FinanceSystem.Domain\FinanceSystem.Domain.csproj" />
     <ProjectReference Include="..\..\interface\FinanceSystem.Interface.ReadModel\FinanceSystem.Interface.ReadModel.csproj" />
-    <ProjectReference Include="..\..\shared\Shared.EF\Shared.EF.csproj" />
     <ProjectReference Include="..\FinanceSystem.Core\FinanceSystem.Core.csproj" />
     
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="FinanceSystem.Shared.Core" Version="1.0.0" />
+    <PackageReference Include="FinanceSystem.Shared.Domain" Version="1.0.0" />
+    <PackageReference Include="FinanceSystem.Shared.EF" Version="1.0.0" />
   </ItemGroup>
 
 </Project>

@@ -19,13 +19,16 @@
 	</ItemGroup>
 
 	<ItemGroup>
-	  <ProjectReference Include="..\..\..\FinanceSystem.Shared\Shared.Core\Shared.Core.csproj" />
-	  <ProjectReference Include="..\..\..\FinanceSystem.Shared\Shared.Domain\Shared.Domain.csproj" />
 	  <ProjectReference Include="..\..\code\domain\FinanceSystem.Domain\FinanceSystem.Domain.csproj" />
 	</ItemGroup>
 
 	<ItemGroup>
 		<Using Include="Xunit" />
 	</ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="FinanceSystem.Shared.Core" Version="1.0.0" />
+    <PackageReference Include="FinanceSystem.Shared.Domain" Version="1.0.0" />
+  </ItemGroup>
 
 </Project>

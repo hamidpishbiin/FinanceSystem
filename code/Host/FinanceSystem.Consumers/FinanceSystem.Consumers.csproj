@@ -8,8 +8,6 @@
     </PropertyGroup>
 
     <ItemGroup>
-      <ProjectReference Include="..\..\..\..\FinanceSystem.Shared\Shared.MassTransit\Shared.MassTransit.csproj" />
-      <ProjectReference Include="..\..\..\..\FinanceSystem.Shared\Shared.Serilog\Shared.Serilog.csproj" />
       <ProjectReference Include="..\..\Infrastructure\FinanceSystem.Bootstrap\FinanceSystem.Bootstrap.csproj" />
     </ItemGroup>
 
@@ -17,5 +15,10 @@
       <PackageReference Include="DotNetEnv" Version="3.2.0" />
       <PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.16" />
     </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="FinanceSystem.Shared.MassTransit" Version="1.0.0" />
+    <PackageReference Include="FinanceSystem.Shared.Serilog" Version="1.0.0" />
+  </ItemGroup>
+
 </Project>
  
