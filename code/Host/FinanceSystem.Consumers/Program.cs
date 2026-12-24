@@ -1,6 +1,6 @@
+using Autofac;
 using Autofac.Extensions.DependencyInjection;
 using FinanceSystem.Bootstrap;
-using FinanceSystem.Consumers;
 using FinanceSystem.Consumers.Options;
 using FinanceSystem.Consumers.ServiceExtensions;
 using Serilog;
@@ -8,13 +8,13 @@ using Shared.Serilog;
 
 const string appName = "FinanceSystem.Consumers";
 
-var environment = Environment.GetEnvironmentVariable("DOTNET_ENVIRONMENT") ?? string.Empty;
+var environment = Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT") ?? string.Empty;
 
 Log.Logger = SerilogFactory.CreateLogger(appName, environment);
 
 try
 {
-    var builder = Host.CreateApplicationBuilder(args);
+    var builder = WebApplication.CreateBuilder(args);
 
     builder.Services.AddSharedServices();
 
@@ -31,15 +31,17 @@ try
 
     var connectionString = builder.Configuration.GetSection(ConnectionStrings.SectionName).Get<ConnectionStrings>();
 
-    builder.ConfigureContainer(new AutofacServiceProviderFactory(),
+    builder.Host.UseServiceProviderFactory(new AutofacServiceProviderFactory());
+
+    builder.Host.ConfigureContainer<ContainerBuilder>(
         configure =>
         {
             configure.AddConsumerModule(connectionString.DefaultConnection);
         });
 
-    var host = builder.Build();
+    var app = builder.Build();
 
-    host.Run();
+    app.Run();
 }
 catch (Exception ex)
 {

@@ -4,6 +4,8 @@
     "FinanceSystem.Consumers": {
       "commandName": "Project",
       "dotnetRunMessages": true,
+      "launchBrowser": false,
+      "applicationUrl": "http://localhost:5007",
       "environmentVariables": {
         "DOTNET_ENVIRONMENT": "Development"
       }
