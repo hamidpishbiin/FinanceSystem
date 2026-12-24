@@ -19,7 +19,7 @@ public class OrderCancelledConsumer(
         {
             EventId = context.Message.EventId,
             ConsumerName = nameof(OrderCancelledConsumer),
-            ConsumedAt = DateTime.UtcNow
+            CreatedAt = DateTime.UtcNow
         });
 
         await paymentFacadeService.RefundPayment(context.Message.ReferenceId, context.CancellationToken);
