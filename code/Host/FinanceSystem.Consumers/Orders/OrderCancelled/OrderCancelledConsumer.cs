@@ -1,11 +1,10 @@
-using FinanceSystem.Consumers.Contracts;
 using FinanceSystem.Interface.Contracts.Payments.Services;
 using MassTransit;
 using Shared.Core;
 using Shared.Core.Messaging;
 using Shared.MassTransit;
 
-namespace FinanceSystem.Consumers.Consumers;
+namespace FinanceSystem.Consumers.Orders.OrderCancelled;
 
 public class OrderCancelledConsumer(
     IInboxRepository inboxRepository,

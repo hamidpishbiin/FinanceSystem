@@ -18,5 +18,9 @@
     <PackageReference Include="FinanceSystem.Shared.MassTransit" Version="2.0.0" />
     <PackageReference Include="FinanceSystem.Shared.Serilog" Version="1.0.0" />
   </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Consumers\" />
+    <Folder Include="Contracts\" />
+  </ItemGroup>
 
 </Project>
