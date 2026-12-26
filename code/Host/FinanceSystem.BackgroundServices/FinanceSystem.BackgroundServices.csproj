@@ -20,7 +20,7 @@
 
     <ItemGroup>
       <PackageReference Include="FinanceSystem.Shared.Core" Version="1.0.0" />
-      <PackageReference Include="FinanceSystem.Shared.MassTransit" Version="1.0.0" />
+      <PackageReference Include="FinanceSystem.Shared.MassTransit" Version="2.0.0" />
       <PackageReference Include="FinanceSystem.Shared.Serilog" Version="1.0.0" />
     </ItemGroup>
 
